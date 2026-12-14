@@ -1,6 +1,6 @@
 # Source Trail live extractive demo
 
-This optional Streamlit app by **agammann** retrieves fresh public web evidence and uses local Ollama `qwen3:0.6b` to select one relevant passage. It copies the selected passage into the result and citation, then applies Source Trail's existing quote and version validation. It does not replay saved answers.
+This optional Streamlit app by **agammann** retrieves fresh public web evidence and uses local Ollama `qwen3:0.6b` to select one relevant passage. It copies the selected passage into the result and citation, then applies Source Trail's existing quote and version validation. Choose **View saved answer (offline)** near the top for a [recorded example](../sourcetrail/static/sample.json) without starting the model. **Run live query** always retrieves fresh evidence.
 
 The free [public demo](https://source-trail.streamlit.app/) completed fresh TaskGroup and license questions on October 13, 2026. See [the hosted validation record](../evidence/demo/cloud-checks.json). Those checks establish the observed startup and inference, not uptime, peak memory usage, or general retrieval quality.
 

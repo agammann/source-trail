@@ -252,8 +252,11 @@ def query(question, urls, target_version=None, mode="verified", max_pages=6, all
               "sources": [{"url": p.url, "title": p.title, "version": version_of(p)} for p in pages],
               "evidence": evidence, "trace": trace, "metrics": metrics}
     if not pages:
+        hint = "Check the public URLs and the navigation path for read errors."
+        if any(item.get("reason") == "The host could not be resolved." for item in trace):
+            hint = "DNS lookup failed. Check the source hostname and network connection."
         result.update({"status": "failed", "answer": "", "citations": [],
-                       "error": "None of the scoped sources could be read."})
+                       "error": f"None of the scoped sources could be read. {hint} No model call was made."})
     elif not evidence:
         result.update({"status": "abstained", "answer": "", "citations": []})
     else:

@@ -148,6 +148,16 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "failed")
         self.assertEqual(result["metrics"]["model_calls"], 0)
 
+    def test_source_dns_failure_precedes_model_startup(self):
+        import socket
+
+        with patch("socket.getaddrinfo", side_effect=socket.gaierror()), patch("sourcetrail.engine.make_model") as model:
+            result = query("Where?", ["https://fixture.invalid/"])
+        model.assert_not_called()
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("DNS lookup failed", result["error"])
+        self.assertEqual(result["metrics"]["model_calls"], 0)
+
     def test_failed_model_attempt_is_recorded(self):
         class FailedModel:
             def answer(self, *_):

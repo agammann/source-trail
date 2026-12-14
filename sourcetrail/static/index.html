@@ -23,11 +23,13 @@
       <section class="intro" aria-labelledby="main-title"><h1 id="main-title">Answers you can trace.</h1><p>Ask a question. Inspect the exact sources behind the answer.</p></section>
       <div class="workspace">
         <form id="query-form" class="query-form">
+          <button type="button" id="sample" class="outline-button field">View saved answer (offline)</button>
           <div class="field"><label for="question">Question</label><textarea id="question" name="question" placeholder="What changed in this version?" maxlength="2000" required></textarea></div>
           <div class="field"><label for="urls">Starting URLs</label><textarea id="urls" name="urls" placeholder="https://docs.example.com/start" maxlength="6000" aria-describedby="url-note" required></textarea><p id="url-note" class="field-note">One URL per line.</p></div>
           <div class="form-row"><div class="field"><label for="target-version">Target version</label><input id="target-version" name="target_version" placeholder="Optional" maxlength="40"></div><div class="field"><label for="mode">Mode</label><select id="mode" name="mode"><option value="verified">Verified</option><option value="baseline">Baseline</option></select></div></div>
           <button id="run" type="submit" class="run-button"><span id="run-label">Run query</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
           <p id="form-error" class="error" role="alert" hidden></p>
+          <p class="field-note">The first model load can take several minutes. If a source fails, check its URL and DNS in the navigation path.</p>
           <div class="examples"><p>Try an example</p><div class="example-buttons"><button type="button" class="outline-button example" data-example="python">Python tasks</button><button type="button" class="outline-button example" data-example="fastapi">FastAPI settings</button></div></div>
         </form>
         <section class="evidence" aria-labelledby="evidence-title">
@@ -76,6 +78,7 @@
       }
       state.running = running;
       $('run').disabled = running;
+      $('sample').disabled = running;
       $('run-label').textContent = running ? 'Running query…' : 'Run query';
       $('query-form').querySelectorAll('input, textarea, select').forEach(field => field.disabled = running);
       document.querySelectorAll('.example').forEach(button => button.disabled = running);
@@ -90,6 +93,7 @@
     function renderMetrics(metrics, container) {if (!metrics || typeof metrics !== 'object') return; const row = element('div', 'metrics'); const fields = [['pages','Pages'],['model_calls','Model calls'],['input_tokens','Input tokens'],['output_tokens','Output tokens'],['duration_ms','Duration']]; fields.forEach(([key,label]) => {const value=metrics[key]; if (typeof value !== 'number' || !Number.isFinite(value)) return; const item=element('div'); item.append(element('strong','', key === 'duration_ms' ? (value/1000).toFixed(1)+' s' : value.toLocaleString()),document.createTextNode(label)); row.append(item);}); if (row.children.length) container.append(row);}
     function renderResult(data) {
       const container=$('result'); container.replaceChildren();
+      if (data.sample) container.append(element('p', 'field-note', data.sample));
       const status=String(data.status || 'Result'); const statusNode=element('div','result-status', status.replaceAll('_',' ')); if (/abstain|insufficient|conflict|error|failed|unsupported|unanswer/i.test(status)) statusNode.classList.add('caution'); container.append(statusNode);
       const explanations={abstained:'The available evidence was not enough to answer this question.',conflict:'The retrieved sources contain a conflict. Inspect the supporting quotes.',failed:'The query could not be completed.'}; container.append(element('p','result-answer',data.answer || explanations[status] || 'No answer was returned.'));
       if (data.error) {const error=element('p','error',typeof data.error==='string' ? data.error : JSON.stringify(data.error)); container.append(error);}
@@ -115,6 +119,30 @@
       $('form-error').hidden = true;
       $('question').focus();
     }));
+    $('sample').addEventListener('click', async () => {
+      if (state.running) return;
+      clearResult();
+      $('form-error').hidden = true;
+      setRunning(true);
+      $('loading').hidden = true;
+      try {
+        const response = await fetch('/api/sample');
+        if (!response.ok) throw new Error();
+        const sample = await response.json();
+        $('question').value = sample.question;
+        $('urls').value = sample.sources[0].url;
+        $('target-version').value = '';
+        $('mode').value = 'verified';
+        state.result = sample;
+        renderResult(sample);
+        $('announcement').textContent = 'Saved answer loaded. No query was run.';
+      } catch {
+        showError('Could not open the saved answer. Check the local inspector installation.');
+      } finally {
+        setRunning(false);
+      }
+      if (state.result && window.matchMedia('(max-width: 800px)').matches) $('result').scrollIntoView();
+    });
     $('query-form').addEventListener('submit',async(event)=>{
       event.preventDefault();if(state.running)return;clearResult();$('form-error').hidden=true;
       const question=$('question').value.trim();const urls=$('urls').value.split(/\r?\n/).map(value=>value.trim()).filter(Boolean);if(!question||!urls.length){showError('Enter a question and at least one starting URL.');return;}if(urls.some(url=>!safeURL(url))){showError('Use a complete http:// or https:// URL on each line.');$('urls').focus();return;}

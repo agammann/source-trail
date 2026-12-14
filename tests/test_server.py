@@ -39,6 +39,19 @@ class InspectorTests(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/api/health") as response:
             self.assertEqual(json.loads(response.read())["status"], "ok")
 
+    def test_saved_excerpt_matches_recorded_answer_without_query(self):
+        from pathlib import Path
+
+        record = Path(__file__).resolve().parents[1] / "evidence/amd/results/live-python-taskgroup.json"
+        original = json.loads(record.read_text(encoding="utf-8"))
+        with patch("sourcetrail.server.query") as query, urllib.request.urlopen(self.base + "/api/sample") as response:
+            sample = json.loads(response.read())
+        query.assert_not_called()
+        self.assertEqual(sample["status"], "answered")
+        for field in ("question", "answer", "citations"):
+            self.assertEqual(sample[field], original[field])
+        self.assertEqual(sample["sources"][0]["url"], sample["citations"][0]["url"])
+
     def test_cross_origin_request_is_rejected(self):
         status, body = self.post({}, {"Content-Type": "application/json", "Origin": "https://outside.example"})
         self.assertEqual(status, 403)

@@ -18,4 +18,4 @@ where = ["."]
 include = ["sourcetrail*"]
 
 [tool.setuptools.package-data]
-sourcetrail = ["static/*.html"]
+sourcetrail = ["static/*.html", "static/sample.json"]

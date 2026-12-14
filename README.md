@@ -2,6 +2,22 @@
 
 Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** [submitted it to the AMD AI League under Ammann Labs](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/ammann-labs/source-trail).
 
+## Inspect a finished answer offline
+
+**What happens when a TaskGroup task fails?** The remaining tasks are cancelled if the exception is something other than `asyncio.CancelledError`. See the [saved answer and exact quote](sourcetrail/static/sample.json) from the [recorded run](evidence/amd/results/live-python-taskgroup.json).
+
+With Python 3.11 or newer, start the inspector from the repository root with `python3 -m sourcetrail serve --host 127.0.0.1 --port 8765`.
+Open [the inspector](http://127.0.0.1:8765) and choose **View saved answer (offline)**.
+The saved answer needs no model or source connection.
+
+**Run query** starts fresh retrieval. The first model load can take several minutes.
+For a model error, check that Ollama is running and `ollama list` includes the configured model.
+If no source could be read, the model was never called. Open **Navigation path**,
+look for `read_failed`, and check the public URL, network and DNS if the host could
+not be resolved. Waiting for the model to warm up cannot resolve a hostname.
+
+## Project background
+
 The project explores a specific question: can a retrieval workflow handle stale pages, conflicting sources, and missing answers more reliably than a simpler workflow under the same page budget? Its synthetic fixtures provide a way to inspect those cases. They do not establish originality, broad web performance, or a competitive score.
 
 ## Challenge status

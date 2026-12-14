@@ -1,0 +1,32 @@
+{
+  "sample": "Saved excerpt from evidence/amd/results/live-python-taskgroup.json",
+  "question": "What happens to other tasks when one task in a TaskGroup fails?",
+  "status": "answered",
+  "answer": "The remaining tasks in the group are cancelled.",
+  "citations": [
+    {
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "quote": "The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.",
+      "block_id": "P1B147",
+      "source_version": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "title": "Coroutines and tasks \u2014 Python 3.15.0 documentation",
+      "version": null
+    }
+  ],
+  "trace": [
+    {
+      "action": "read",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "title": "Coroutines and tasks \u2014 Python 3.15.0 documentation",
+      "blocks": 464,
+      "elapsed_ms": 274,
+      "sha256": "9f6bcb36135228e83a79909f164f5f436b4400941b3cb9a38128861953907309",
+      "truncated": false
+    }
+  ]
+}

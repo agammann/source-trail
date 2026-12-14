@@ -43,6 +43,8 @@ def make_handler(allow_local=False):
         def do_GET(self):
             if not self.trusted_request():
                 return self.json(403, {"error": "Local origin required."})
+            if self.path == "/api/sample":
+                return self.send_data(200, (ROOT / "sample.json").read_bytes())
             if self.path == "/api/health":
                 return self.json(200, {"status": "ok", "name": "Source Trail", "stage": "local-inspector"})
             if self.path in {"/", "/index.html"}:
