@@ -3,6 +3,7 @@
   "question": "What happens to other tasks when one task in a TaskGroup fails?",
   "status": "answered",
   "answer": "The remaining tasks in the group are cancelled.",
+  "summary": "The first time a task raises an exception other than asyncio.CancelledError, the TaskGroup cancels the remaining tasks.",
   "citations": [
     {
       "url": "https://docs.python.org/3/library/asyncio-task.html",

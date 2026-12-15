@@ -1,10 +1,10 @@
 # Source Trail live extractive demo
 
-The [saved answer and exact quote](../README.md#saved-answer) are available on GitHub even while Streamlit starts. The app shows the same [recorded AMD example](../sourcetrail/static/sample.json) on load without a login, retrieval or model startup.
+The [public Streamlit demo](https://source-trail.streamlit.app/) may show a sign-in or access page. [Read the saved answer on GitHub](../README.md#saved-answer) without a login. Once open, the app shows a summary of the [recorded AMD example](../sourcetrail/static/sample.json) and its exact quote without retrieval or model startup.
 
 This optional Streamlit app by **agammann** retrieves fresh public web evidence and uses local Ollama `qwen3:0.6b` to select one relevant passage. It copies the selected passage into the result and citation, then applies Source Trail's existing quote and version validation. **Run live query** always retrieves fresh evidence.
 
-The free [public demo](https://source-trail.streamlit.app/) completed fresh TaskGroup and license questions on October 13, 2026. See [the hosted validation record](../evidence/demo/cloud-checks.json). Those checks establish the observed startup and inference, not uptime, peak memory usage, or general retrieval quality.
+The free public demo completed fresh TaskGroup and license questions on October 13, 2026. See [the hosted validation record](../evidence/demo/cloud-checks.json). Those checks establish the observed startup and inference, not uptime, peak memory usage, or general retrieval quality.
 
 This is a separate **extractive-selector-v1** profile. The full AMD-validated application uses Qwen3-4B-Instruct-2507 and a different prompt to produce short answers. Its benchmark results do not describe this smaller demo.
 

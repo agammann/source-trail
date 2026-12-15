@@ -50,6 +50,8 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(sample["status"], "answered")
         for field in ("question", "answer", "citations"):
             self.assertEqual(sample[field], original[field])
+        self.assertEqual(sample["sources"], original["sources"][:1])
+        self.assertEqual(sample["trace"], original["trace"][:1])
         self.assertEqual(sample["sources"][0]["url"], sample["citations"][0]["url"])
 
     def test_cross_origin_request_is_rejected(self):

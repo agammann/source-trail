@@ -134,7 +134,7 @@
         $('target-version').value = '';
         $('mode').value = 'verified';
         state.result = sample;
-        renderResult(sample);
+        renderResult({...sample, answer: sample.summary || sample.answer});
         $('announcement').textContent = 'Saved answer loaded. No query was run.';
       } catch {
         showError('Could not open the saved answer. Check the local inspector installation.');

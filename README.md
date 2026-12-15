@@ -4,19 +4,19 @@
 
 **What happens to other tasks when one task in a TaskGroup fails?**
 
-The remaining tasks in the group are cancelled. The exception type matters. The [Python documentation](https://docs.python.org/3/library/asyncio-task.html) gives the full condition.
+The first time a task raises an exception other than asyncio.CancelledError, the TaskGroup cancels the remaining tasks.
 
 > The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.
 
 **Navigation path** (first step) · `read` → Coroutines and tasks — Python 3.15.0 documentation · 464 blocks in 274 ms · cited block `P1B147`
 
-This is a [saved excerpt](sourcetrail/static/sample.json) from the [recorded AMD run](evidence/amd/results/live-python-taskgroup.json). You can read it here without a login, Python, Streamlit or a model.
+The [recorded AMD run](evidence/amd/results/live-python-taskgroup.json) returned “The remaining tasks in the group are cancelled.” The [saved excerpt](sourcetrail/static/sample.json) keeps that wording alongside a summary of the [Python documentation](https://docs.python.org/3/library/asyncio-task.html). You can read both here without a login, Python, Streamlit or a model.
 
 Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** [submitted it to the AMD AI League under Ammann Labs](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/ammann-labs/source-trail).
 
 ## Try it yourself
 
-- **Hosted demo.** [Open Streamlit](https://source-trail.streamlit.app/) to see the saved answer and try a new question. If the page is waking up or the form never appears, [read the saved answer here](#saved-answer). The app waits for you to submit a question before retrieving pages or starting the model.
+- **Hosted demo.** [Open Streamlit](https://source-trail.streamlit.app/) to see the saved answer and try a new question. Streamlit may show a sign-in or access page. [Read the saved answer on GitHub](#saved-answer) without a login. The app waits for you to submit a question before retrieving pages or starting the model.
 - **Local inspector.** With Python 3.11 or newer, run `python3 -m sourcetrail serve --host 127.0.0.1 --port 8765` from the repository root. Open [the inspector](http://127.0.0.1:8765) and choose **View saved answer (offline)**. No model or source connection is needed.
 
 **Run live query** in Streamlit and **Run query** in the inspector both start fresh retrieval. If no pages were read, open **Navigation path**, look for `read_failed` and check the public URLs, network and DNS. No model was called. If pages were read but model startup failed, the first load can take several minutes. Retry after startup. For the local inspector, check that Ollama is running and `ollama list` includes the configured model.
@@ -35,7 +35,9 @@ The submitted source snapshot is `babe608e31d5f672baf27550487102ba6a06f550`; AMD
 
 ## Interactive extractive demo
 
-Try the free [public Streamlit demo](https://source-trail.streamlit.app/), or follow its [local run instructions](demo/README.md). It accepts a new question and public starting URLs. It uses the same retrieval and quote/version validator as the AMD application, with a separate Qwen3 0.6B prompt that selects one source passage from up to four candidates and returns it verbatim. It does not synthesize across sources or establish version comparisons. This smaller configuration has not been scored against the AMD benchmark.
+Try the free [public Streamlit demo](https://source-trail.streamlit.app/), or follow its [local run instructions](demo/README.md). Streamlit may show a sign-in or access page. [Read the saved answer on GitHub](#saved-answer) without a login.
+
+The demo accepts a new question and public starting URLs. It uses the same retrieval and quote/version validator as the AMD application, with a separate Qwen3 0.6B prompt that selects one source passage from up to four candidates and returns it verbatim. It does not synthesize across sources or establish version comparisons. This smaller configuration has not been scored against the AMD benchmark.
 
 Fresh local and hosted browser checks answered the Python TaskGroup question with its qualified source passage and identified the repository's MIT license. The two hosted queries completed with the pinned Ollama 0.40.3 runtime; [their results and checks](evidence/demo/cloud-checks.json) retain exact quotes, model usage, and limitations. The original full-answer prompt abstained on three initial small-model queries; those results are also retained. At that recorded checkpoint, the extractive adapter had 24 focused tests in addition to 114 core tests. Run the core verification commands below and the [demo verification commands](demo/README.md) for the current checkout's adapter totals; these historical receipts are not a current test-count claim. Free hosting can sleep or restart, and runtime/model files may need downloading again. These observed checks do not establish uptime or general retrieval quality.
 

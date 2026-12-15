@@ -37,21 +37,22 @@ st.title("Source Trail")
 sample = json.loads((Path(repository) / "sourcetrail/static/sample.json").read_text(encoding="utf-8"))
 citation = sample["citations"][0]
 with st.container(border=True):
-    st.caption("Saved answer · Recorded AMD run · No live query required")
+    st.caption("Saved answer · Summary of recorded AMD evidence · No live query required")
     st.header(sample["question"])
-    st.markdown(sample["answer"])
+    st.markdown(sample["summary"])
     st.markdown("> " + citation["quote"])
     st.caption(f"[Python documentation]({citation['url']}) · Block {citation['block_id']} · "
                "[Recorded result](https://github.com/agammann/source-trail/blob/main/evidence/amd/results/live-python-taskgroup.json)")
     step = sample["trace"][0]
     st.caption(f"**Navigation path** (first step) · `{step['action']}` → {step['title']} · "
                f"{step['blocks']} blocks in {step['elapsed_ms']} ms")
-    st.markdown("[Read this answer on GitHub](https://github.com/agammann/source-trail#saved-answer) "
-                "even when the demo is waking up.")
+    st.markdown("Streamlit may show a sign-in or access page. "
+                "[Read the saved answer on GitHub](https://github.com/agammann/source-trail#saved-answer) "
+                "without a login.")
 
 st.header("Live query")
 st.markdown("Run a new search to retrieve fresh pages. Qwen3 0.6B selects one passage from up to four "
-            "candidates and returns it verbatim. The saved answer above came from a separate "
+            "candidates and returns it verbatim. The summary above uses evidence from a separate "
             "Qwen3-4B-Instruct-2507 run on an AMD MI300X.")
 
 left, right = st.columns([1, 1.2], gap="large")
