@@ -36,6 +36,8 @@ class InspectorTests(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/") as response:
             text = response.read().decode()
         self.assertIn("Answers you can trace.", text)
+        self.assertIn("['successful_pages','Pages read']", text)
+        self.assertIn("['pages','Page attempts']", text)
         with urllib.request.urlopen(self.base + "/api/health") as response:
             self.assertEqual(json.loads(response.read())["status"], "ok")
 
