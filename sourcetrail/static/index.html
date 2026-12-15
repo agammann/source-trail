@@ -90,7 +90,7 @@
       }
     }
     function details(title) {const node = element('details', 'detail-section'); node.append(element('summary', '', title)); return node;}
-    function renderMetrics(metrics, container) {if (!metrics || typeof metrics !== 'object') return; const row = element('div', 'metrics'); const fields = [['pages','Pages'],['model_calls','Model calls'],['input_tokens','Input tokens'],['output_tokens','Output tokens'],['duration_ms','Duration']]; fields.forEach(([key,label]) => {const value=metrics[key]; if (typeof value !== 'number' || !Number.isFinite(value)) return; const item=element('div'); item.append(element('strong','', key === 'duration_ms' ? (value/1000).toFixed(1)+' s' : value.toLocaleString()),document.createTextNode(label)); row.append(item);}); if (row.children.length) container.append(row);}
+    function renderMetrics(metrics, container) {if (!metrics || typeof metrics !== 'object') return; const row = element('div', 'metrics'); const fields = [['successful_pages','Pages read'],['pages','Page attempts'],['model_calls','Model calls'],['input_tokens','Input tokens'],['output_tokens','Output tokens'],['duration_ms','Duration']]; fields.forEach(([key,label]) => {const value=metrics[key]; if (typeof value !== 'number' || !Number.isFinite(value)) return; const item=element('div'); item.append(element('strong','', key === 'duration_ms' ? (value/1000).toFixed(1)+' s' : value.toLocaleString()),document.createTextNode(label)); row.append(item);}); if (row.children.length) container.append(row);}
     function renderResult(data) {
       const container=$('result'); container.replaceChildren();
       if (data.sample) container.append(element('p', 'field-note', data.sample));
