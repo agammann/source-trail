@@ -43,6 +43,9 @@ with st.container(border=True):
     st.markdown("> " + citation["quote"])
     st.caption(f"[Python documentation]({citation['url']}) · Block {citation['block_id']} · "
                "[Recorded result](https://github.com/agammann/source-trail/blob/main/evidence/amd/results/live-python-taskgroup.json)")
+    step = sample["trace"][0]
+    st.caption(f"**Navigation path** (first step) · `{step['action']}` → {step['title']} · "
+               f"{step['blocks']} blocks in {step['elapsed_ms']} ms")
     st.markdown("[Read this answer on GitHub](https://github.com/agammann/source-trail#saved-answer) "
                 "even when the demo is waking up.")
 

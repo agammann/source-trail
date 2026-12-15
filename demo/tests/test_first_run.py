@@ -16,6 +16,9 @@ class FirstRunTests(unittest.TestCase):
         for value in ("## Saved answer", SAMPLE["question"], SAMPLE["answer"], citation["quote"],
                       citation["block_id"], citation["url"], "evidence/amd/results/live-python-taskgroup.json"):
             self.assertIn(value, opening)
+        step = SAMPLE["trace"][0]
+        self.assertIn(f"`{step['action']}` → {step['title']} · {step['blocks']} blocks in {step['elapsed_ms']} ms",
+                      opening.split("**Navigation path**", 1)[1])
         self.assertIn("(#saved-answer)", setup)
 
     @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Requires demo/requirements.txt")

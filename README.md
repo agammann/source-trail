@@ -8,7 +8,9 @@ The remaining tasks in the group are cancelled. The exception type matters. The 
 
 > The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.
 
-This is a [saved excerpt](sourcetrail/static/sample.json) from the [recorded AMD run](evidence/amd/results/live-python-taskgroup.json), block `P1B147`. You can read it here without a login, Python, Streamlit or a model.
+**Navigation path** (first step) · `read` → Coroutines and tasks — Python 3.15.0 documentation · 464 blocks in 274 ms · cited block `P1B147`
+
+This is a [saved excerpt](sourcetrail/static/sample.json) from the [recorded AMD run](evidence/amd/results/live-python-taskgroup.json). You can read it here without a login, Python, Streamlit or a model.
 
 Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** [submitted it to the AMD AI League under Ammann Labs](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/ammann-labs/source-trail).
 
