@@ -1,6 +1,8 @@
 # Source Trail live extractive demo
 
-This optional Streamlit app by **agammann** retrieves fresh public web evidence and uses local Ollama `qwen3:0.6b` to select one relevant passage. It copies the selected passage into the result and citation, then applies Source Trail's existing quote and version validation. Choose **View saved answer (offline)** near the top for a [recorded example](../sourcetrail/static/sample.json) without starting the model. **Run live query** always retrieves fresh evidence.
+The [saved answer and exact quote](../README.md#saved-answer) are available on GitHub even while Streamlit starts. The app shows the same [recorded AMD example](../sourcetrail/static/sample.json) on load without a login, retrieval or model startup.
+
+This optional Streamlit app by **agammann** retrieves fresh public web evidence and uses local Ollama `qwen3:0.6b` to select one relevant passage. It copies the selected passage into the result and citation, then applies Source Trail's existing quote and version validation. **Run live query** always retrieves fresh evidence.
 
 The free [public demo](https://source-trail.streamlit.app/) completed fresh TaskGroup and license questions on October 13, 2026. See [the hosted validation record](../evidence/demo/cloud-checks.json). Those checks establish the observed startup and inference, not uptime, peak memory usage, or general retrieval quality.
 
@@ -43,7 +45,7 @@ Community Cloud's published [resource limits](https://docs.streamlit.io/deploy/s
 
 ## Tests without model dependencies
 
-These tests need only Python and the repository source. They do not import Streamlit, install Ollama, download weights, or make inference requests:
+Both suites run with Python and the repository source. With the demo requirements installed, the demo suite also exercises the Streamlit first view and simulated failures. Otherwise it skips that UI check. Neither suite installs Ollama, downloads weights or makes inference requests.
 
 ```bash
 python -m unittest discover -s tests -v

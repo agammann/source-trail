@@ -1,20 +1,23 @@
 # Source Trail
 
+## Saved answer
+
+**What happens to other tasks when one task in a TaskGroup fails?**
+
+The remaining tasks in the group are cancelled. The exception type matters. The [Python documentation](https://docs.python.org/3/library/asyncio-task.html) gives the full condition.
+
+> The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.
+
+This is a [saved excerpt](sourcetrail/static/sample.json) from the [recorded AMD run](evidence/amd/results/live-python-taskgroup.json), block `P1B147`. You can read it here without a login, Python, Streamlit or a model.
+
 Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** [submitted it to the AMD AI League under Ammann Labs](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/ammann-labs/source-trail).
 
-## Inspect a finished answer offline
+## Try it yourself
 
-**What happens when a TaskGroup task fails?** The remaining tasks are cancelled if the exception is something other than `asyncio.CancelledError`. See the [saved answer and exact quote](sourcetrail/static/sample.json) from the [recorded run](evidence/amd/results/live-python-taskgroup.json).
+- **Hosted demo.** [Open Streamlit](https://source-trail.streamlit.app/) to see the saved answer and try a new question. If the page is waking up or the form never appears, [read the saved answer here](#saved-answer). The app waits for you to submit a question before retrieving pages or starting the model.
+- **Local inspector.** With Python 3.11 or newer, run `python3 -m sourcetrail serve --host 127.0.0.1 --port 8765` from the repository root. Open [the inspector](http://127.0.0.1:8765) and choose **View saved answer (offline)**. No model or source connection is needed.
 
-With Python 3.11 or newer, start the inspector from the repository root with `python3 -m sourcetrail serve --host 127.0.0.1 --port 8765`.
-Open [the inspector](http://127.0.0.1:8765) and choose **View saved answer (offline)**.
-The saved answer needs no model or source connection.
-
-**Run query** starts fresh retrieval. The first model load can take several minutes.
-For a model error, check that Ollama is running and `ollama list` includes the configured model.
-If no source could be read, the model was never called. Open **Navigation path**,
-look for `read_failed`, and check the public URL, network and DNS if the host could
-not be resolved. Waiting for the model to warm up cannot resolve a hostname.
+**Run live query** in Streamlit and **Run query** in the inspector both start fresh retrieval. If no pages were read, open **Navigation path**, look for `read_failed` and check the public URLs, network and DNS. No model was called. If pages were read but model startup failed, the first load can take several minutes. Retry after startup. For the local inspector, check that Ollama is running and `ollama list` includes the configured model.
 
 ## Project background
 

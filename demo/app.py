@@ -12,7 +12,7 @@ if repository not in sys.path:
 
 import streamlit as st
 
-from demo.bootstrap import DemoBusy, DemoRuntime, MODEL, PAGE_BUDGET, RuntimeUnavailable
+from demo.bootstrap import DemoBusy, DemoRuntime, PAGE_BUDGET, RuntimeUnavailable
 
 
 st.set_page_config(page_title="Source Trail", page_icon="🔎", layout="wide")
@@ -34,19 +34,22 @@ def source_link(url):
 
 
 st.title("Source Trail")
-st.subheader("Answers you can trace.")
-with st.expander("View saved answer (offline)"):
-    sample = json.loads((Path(repository) / "sourcetrail/static/sample.json").read_text(encoding="utf-8"))
-    st.caption(sample["sample"])
-    st.text(sample["question"])
-    st.text(sample["answer"])
-    st.text(sample["citations"][0]["quote"])
-    source_link(sample["citations"][0]["url"])
+sample = json.loads((Path(repository) / "sourcetrail/static/sample.json").read_text(encoding="utf-8"))
+citation = sample["citations"][0]
+with st.container(border=True):
+    st.caption("Saved answer · Recorded AMD run · No live query required")
+    st.header(sample["question"])
+    st.markdown(sample["answer"])
+    st.markdown("> " + citation["quote"])
+    st.caption(f"[Python documentation]({citation['url']}) · Block {citation['block_id']} · "
+               "[Recorded result](https://github.com/agammann/source-trail/blob/main/evidence/amd/results/live-python-taskgroup.json)")
+    st.markdown("[Read this answer on GitHub](https://github.com/agammann/source-trail#saved-answer) "
+                "even when the demo is waking up.")
 
-st.info("This live extractive demo uses Qwen3 0.6B to select one relevant source passage from up to four candidates. "
-        "It returns that passage verbatim, using a separate passage-selection prompt. "
-        "The full AMD app uses Qwen3-4B-Instruct-2507 to produce short answers and was validated on an MI300X. "
-        "Run live query retrieves fresh evidence. The saved example above is separate.")
+st.header("Live query")
+st.markdown("Run a new search to retrieve fresh pages. Qwen3 0.6B selects one passage from up to four "
+            "candidates and returns it verbatim. The saved answer above came from a separate "
+            "Qwen3-4B-Instruct-2507 run on an AMD MI300X.")
 
 left, right = st.columns([1, 1.2], gap="large")
 with left:
@@ -83,7 +86,7 @@ if submitted:
         st.error("The query could not be completed. No answer is being supplied.")
 
 with right:
-    st.header("Evidence")
+    st.subheader("Live evidence")
     result = st.session_state.get("result")
     if result is None:
         st.text("Run a query to inspect the answer, exact quotes, source versions, and navigation path.")
@@ -96,12 +99,20 @@ with right:
                         "conflict": "The retrieved sources conflict. Inspect their quotes.",
                         "failed": "The query could not be completed."}
         scope_limit = result.get("demo_selection", {}).get("scope_limit")
-        st.text(result.get("answer") or scope_limit or explanations.get(status, "No answer returned."))
+        metrics = result.get("metrics", {})
+        if status == "failed" and metrics.get("successful_pages") == 0:
+            st.error("Source retrieval failed. Open Navigation path and check the public URLs and network.")
+        elif status == "failed" and metrics.get("successful_pages"):
+            if metrics.get("model_calls") == 0:
+                st.error("Pages were read, but the model could not start. Retry after startup finishes.")
+            else:
+                st.error("Pages were read, but the model did not return a usable passage. Check the error below.")
+        else:
+            st.text(result.get("answer") or scope_limit or explanations.get(status, "No answer returned."))
         if result.get("error"):
             st.text(result["error"])
-        metrics = result.get("metrics", {})
         st.caption("Recorded values from this fresh query")
-        st.json({key: metrics.get(key) for key in ("pages", "model_calls", "input_tokens", "output_tokens", "duration_ms")})
+        st.json({key: metrics.get(key) for key in ("pages", "successful_pages", "model_calls", "input_tokens", "output_tokens", "duration_ms")})
         st.subheader("Supporting quotes")
         for citation in result.get("citations", []):
             source_link(citation.get("url"))
