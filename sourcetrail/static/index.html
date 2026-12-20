@@ -91,6 +91,11 @@
     }
     function details(title) {const node = element('details', 'detail-section'); node.append(element('summary', '', title)); return node;}
     function renderMetrics(metrics, container) {if (!metrics || typeof metrics !== 'object') return; const row = element('div', 'metrics'); const fields = [['successful_pages','Pages read'],['pages','Page attempts'],['model_calls','Model calls'],['input_tokens','Input tokens'],['output_tokens','Output tokens'],['duration_ms','Duration']]; fields.forEach(([key,label]) => {const value=metrics[key]; if (typeof value !== 'number' || !Number.isFinite(value)) return; const item=element('div'); item.append(element('strong','', key === 'duration_ms' ? (value/1000).toFixed(1)+' s' : value.toLocaleString()),document.createTextNode(label)); row.append(item);}); if (row.children.length) container.append(row);}
+    function sourceVersionLabel(source) {
+      if (source.version) return 'Version ' + source.version;
+      const hint = String(source.title || '').match(/(?:^|\s)(\d+\.\d+(?:\.\d+)?)\s+documentation\b/i);
+      return hint ? 'Title reports ' + hint[1] + ' (unverified)' : 'Version not identified';
+    }
     function renderResult(data) {
       const container=$('result'); container.replaceChildren();
       if (data.sample) container.append(element('p', 'field-note', data.sample));
@@ -102,7 +107,7 @@
       if (!citations.length) container.append(element('p','no-items','No supporting quotes were returned.'));
       citations.forEach((citation,index)=>{const row=element('article','citation');const top=element('div','citation-top');top.append(element('span','citation-number',index+1),link(citation.url,'citation-link'));row.append(top,element('blockquote','quote',citation.quote || 'No quote provided.'));const context=[];if(citation.source_version)context.push('Version '+citation.source_version);if(citation.block_id)context.push(String(citation.block_id));if(context.length)row.append(element('div','citation-context',context.join(' · ')));container.append(row);});
       const sources=Array.isArray(data.sources) ? data.sources : []; const sourceSection=details('Source versions'); const sourceList=element('ul','source-list'); if(!sources.length)sourceSection.append(element('p','no-items','No source pages were returned.'));
-      sources.forEach(source=>{const row=element('li');if(source.title)row.append(element('span','source-title',source.title));row.append(link(source.url,'source-link'));row.append(element('span','source-version',source.version ? 'Version '+source.version : 'Version not identified'));sourceList.append(row);});sourceSection.append(sourceList);container.append(sourceSection);
+      sources.forEach(source=>{const row=element('li');if(source.title)row.append(element('span','source-title',source.title));row.append(link(source.url,'source-link'));row.append(element('span','source-version',sourceVersionLabel(source)));sourceList.append(row);});sourceSection.append(sourceList);container.append(sourceSection);
       const trace=Array.isArray(data.trace) ? data.trace : []; const traceSection=details('Navigation path'); const traceList=element('ol','trace-list'); if(!trace.length)traceSection.append(element('p','no-items','No navigation events were returned.'));
       trace.forEach(entry=>{const row=element('li');if(typeof entry==='string')row.append(element('span','trace-event',entry));else if(entry&&typeof entry==='object'){const event=entry.event || entry.action || entry.type || 'Navigation event';row.append(element('span','trace-event',event));if(entry.url)row.append(link(entry.url,'source-link'));const remaining=Object.fromEntries(Object.entries(entry).filter(([key])=>!['event','action','type','url'].includes(key)));if(Object.keys(remaining).length)row.append(element('pre','trace-detail',JSON.stringify(remaining,null,2)));}traceList.append(row);});traceSection.append(traceList);container.append(traceSection);
       $('empty').hidden=true;container.hidden=false;$('download').disabled=false;$('announcement').textContent='Query complete. '+status.replaceAll('_',' ')+'. '+citations.length+' supporting quotes returned.';
