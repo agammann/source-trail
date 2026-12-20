@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import re
 import sys
 from urllib.parse import urlsplit
 
@@ -31,6 +32,13 @@ def source_link(url):
         st.text(url)
     except (TypeError, ValueError):
         st.text("Source URL unavailable")
+
+
+def source_version_label(source):
+    if source.get("version"):
+        return "Version: " + source["version"]
+    hint = re.search(r"(?:^|\s)(\d+\.\d+(?:\.\d+)?)\s+documentation\b", source.get("title") or "", re.IGNORECASE)
+    return f"Title reports {hint[1]} (unverified)" if hint else "Version: not identified"
 
 
 st.title("Source Trail")
@@ -128,7 +136,7 @@ with right:
             for source in result.get("sources", []):
                 st.text(source.get("title", ""))
                 source_link(source.get("url"))
-                st.text("Version: " + (source.get("version") or "not identified"))
+                st.text(source_version_label(source))
         with st.expander("Navigation path"):
             st.json(result.get("trace", []))
         st.download_button("Download JSON", json.dumps(result, ensure_ascii=False, indent=2) + "\n",

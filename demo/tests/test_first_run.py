@@ -37,6 +37,27 @@ class FirstRunTests(unittest.TestCase):
                     self.assertIn("without a login", line)
 
     @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Requires demo/requirements.txt")
+    def test_source_versions_show_unverified_documentation_hints(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "demo/app.py"))
+        url = "https://example.com/guide"
+        for title, version, label in (
+            ("Python 3.15.0 documentation", None, "Title reports 3.15.0 (unverified)"),
+            ("3.14 Documentation", None, "Title reports 3.14 (unverified)"),
+            ("Python 3.15.0 documentation", "3.14", "Version: 3.14"),
+            ("Report dated 2026.10.13", None, "Version: not identified"),
+        ):
+            with self.subTest(title=title, version=version):
+                source = {"url": url, "title": title, "version": version}
+                app.session_state["result"] = {"status": "abstained", "sources": [source]}
+                app.run()
+                self.assertFalse(app.exception)
+                versions = next(item for item in app.expander if item.label == "Source versions")
+                self.assertEqual([item.value for item in versions.text], [title, url, label])
+                self.assertEqual(app.session_state["result"]["sources"][0]["version"], version)
+
+    @unittest.skipUnless(importlib.util.find_spec("streamlit"), "Requires demo/requirements.txt")
     def test_saved_answer_is_independent_of_live_queries(self):
         from streamlit.testing.v1 import AppTest
 
