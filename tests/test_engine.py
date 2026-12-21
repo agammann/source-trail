@@ -16,6 +16,13 @@ class EvidenceTests(unittest.TestCase):
         self.pages = [page("https://docs.example/v2/", "Aster version 2", ["Default cache is route_cache."]),
                       page("https://docs.example/v3/", "Aster version 3", ["Default cache is page_cache."])]
 
+    def test_vs_keeps_both_requested_versions(self):
+        for word in ("vs", "versus"):
+            question = f"Cache lifetime v2 {word} v3?"
+            self.assertTrue(is_version_comparison(question))
+            evidence = select_evidence(self.pages, question, "3")
+            self.assertEqual({e["source_version"] for e in evidence}, {"2", "3"})
+
     def test_wrong_version_filtered(self):
         evidence = select_evidence(self.pages, "What is the cache option?", "3")
         self.assertEqual({e["url"] for e in evidence}, {self.pages[1].url})

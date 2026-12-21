@@ -105,7 +105,7 @@ def same_version(actual, target):
 
 def is_version_comparison(question):
     mentioned = set(versions_in(question))
-    comparison_words = bool(re.search(r"\b(change|changed|changes|compare|compared|comparison|difference|differences|between|from|upgrade|upgrading)\b", question, re.I))
+    comparison_words = bool(re.search(r"\b(change|changed|changes|compare|compared|comparison|vs|versus|difference|differences|between|from|upgrade|upgrading)\b", question, re.I))
     return comparison_words and (len(mentioned) > 1 or bool(re.search(r"(?:previous|older|old)\s+version", question, re.I)))
 
 
