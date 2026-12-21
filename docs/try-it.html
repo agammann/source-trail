@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Source Trail · Saved TaskGroup answer</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#172831; --muted:#50636b; --line:#d1dedc; --teal:#006b60; --paper:#f4f7f5}
+body {margin:auto; width:min(1130px,92%); color:var(--ink); background:var(--paper); font:16px/1.5 Arial,sans-serif}
+h1,h2,p,blockquote {margin:0}
+h1,h2,.brand,blockquote {font-family:Georgia,serif}
+header,footer,.row,.brand {display:flex; align-items:center; gap:12px}
+header,footer,.spread {justify-content:space-between}
+header {padding:17px 0; border-bottom:1px solid var(--line)}
+.brand {font-size:29px; letter-spacing:-1px; margin-right:auto}
+svg {color:var(--teal); flex:none}
+a,button,summary {cursor:pointer; color:var(--teal); text-underline-offset:4px}
+a,button {font:600 15px Arial,sans-serif}
+button,input {background:white; border:1px solid #b6cbc8; padding:0 14px; border-radius:6px; height:42px}
+button:hover:enabled,summary:hover {background:#e4f3ee}
+button:disabled {color:#697479; background:var(--paper); cursor:default}
+:focus-visible {outline:3px solid #2557bb; outline-offset:3px}
+main {display:grid; grid-template-columns: .84fr 1.16fr; gap:32px 5%; margin:40px 0; align-items:start}
+section {min-width:0}
+.label,code,small,footer {font-size:14px}
+.label {color:var(--teal); font-weight:bold; letter-spacing:.1em; text-transform:uppercase}
+small,footer,.note {color:var(--muted)}
+h1 {font-size:clamp(32px,3vw,43px); letter-spacing:-.035em; line-height:1.1; margin:14px 0 20px}
+#answer {font:22px/1.4 Georgia,serif; margin-bottom:16px}
+#cite {background:var(--teal); color:white; border:none}
+#cite:hover {background:#004d46}
+h2 {font-size:27px; font-weight:normal; letter-spacing:-.02em}
+.reader {grid-column:2; grid-row:1/3; background:white; box-shadow:0 6px 22px #173b3210; padding:26px 30px; border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:8px}
+.search {position:relative; margin:14px 0 10px}
+.search svg {position:absolute; top:13px; left:14px}
+input {font:inherit; color:inherit; width:100%; height:46px; padding-left:44px}
+input::placeholder {color:#596971}
+#count {font-variant-numeric:tabular-nums; font-weight:bold; color:var(--teal); text-align:center}
+#position {padding:0; margin:4px 0 12px; height:30px; cursor:pointer; accent-color:var(--teal)}
+#position:disabled {cursor:default}
+#identity {gap:10px; flex-wrap:wrap; margin-bottom:12px}
+code {font-family:ui-monospace,monospace; overflow-wrap:anywhere}
+#id {color:white; background:#284349; padding:3px 8px; border-radius:4px; font-weight:bold}
+#kind {color:var(--teal); margin-left:auto; font-size:14px}
+blockquote {font-size:20px; line-height:1.55; overflow-wrap:anywhere}
+mark {background:#c4f0e2; color:#073f36; padding-block:2px}
+.hit {background:#ffdf89; color:#332a0b; border-bottom:2px solid #926801}
+.note {margin-top:22px; padding-top:17px; border-top:1px solid var(--line)}
+.note small {display:block; margin-top:6px}
+#hint {color:#835214}
+details {border-bottom:1px solid var(--line); position:relative}
+summary {list-style:none; display:grid; grid-template-columns:25px 1fr auto; gap:7px; align-items:center; padding:10px 0; font-variant-numeric:tabular-nums}
+summary::-webkit-details-marker {display:none}
+summary::before {content:'+'; text-align:center; border:1px solid #8cadab; border-radius:50%; line-height:21px; width:21px; background:var(--paper)}
+details[open] summary::before {content:'−'; background:var(--teal); color:white}
+details p {padding:0 6px 14px 32px; overflow-wrap:anywhere}
+details code {display:block; color:var(--muted)}
+#log {margin-top:8px}
+footer {border-top:1px solid var(--line); padding:18px 0 30px; flex-wrap:wrap}
+[hidden] {display:none}
+@media(max-width:900px) {
+  body {width:min(94%,660px)}
+  main {display:flex; flex-direction:column; gap:22px; margin:22px 0}
+  section {width:100%}
+  .intro,.history {padding:0 6px}
+  .reader {padding:16px}
+  h1 {font-size:30px; margin:8px 0 12px}
+  #answer {font-size:19px; margin-bottom:12px}
+  blockquote {font-size:18px; line-height:1.5}
+  header {padding:10px 4px}
+  .brand {font-size:23px; gap:6px}
+  h2 {font-size:23px}
+  button {padding:0 10px}
+  #position {margin:0 0 6px}
+  .row {gap:6px}
+}
+</style>
+<header>
+  <div class="brand">
+    <svg width="29" height="32" viewBox="0 0 29 32" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M6 6H18a5 5 0 0 1 0 10H11a5 5 0 0 0 0 10h12"/>
+      <circle cx="6" cy="6" r="4" fill="#f4f7f5"/><circle cx="23" cy="26" r="4" fill="currentColor"/>
+    </svg>Source Trail
+  </div>
+  <button id="reset">Reset</button>
+  <a href="https://github.com/agammann/source-trail">GitHub</a>
+</header>
+<main>
+  <section class="intro">
+    <div class="label">Saved answer · AMD run</div>
+    <h1>What happens to other tasks when one task in a TaskGroup fails?</h1>
+    <p id="answer">The remaining tasks in the group are cancelled.</p>
+    <button id="cite">Show citation · P1B147</button>
+  </section>
+  <section class="reader" aria-label="Saved evidence">
+    <div class="row spread"><h2>Evidence</h2><small>Read 01 · 464 blocks · 274 ms</small></div>
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="6"/><path d="m13 13 6 6"/>
+      </svg>
+      <input type="search" id="find" placeholder="Find text, section or block ID" aria-label="Find text, section or block ID" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="row spread">
+      <button id="prev">Previous</button>
+      <span id="count"></span>
+      <button id="next">Next</button>
+    </div>
+    <input type="range" id="position" min="1" aria-label="Jump to saved block in results">
+    <div aria-live="polite" aria-atomic="true">
+      <div id="identity" class="row" tabindex="-1"><code id="id"></code><b id="section"></b><b id="kind"></b></div>
+      <blockquote id="passage"></blockquote>
+    </div>
+    <div class="note">
+      <b>Coroutines and tasks</b> · <span id="hint"></span>
+      <small>The run identified no source version. A quote match checks wording alone.</small>
+    </div>
+  </section>
+  <section class="history">
+    <div class="row spread"><h2>Navigation path</h2><small>Recorded reads</small></div>
+    <div id="log"></div>
+  </section>
+</main>
+<footer>
+  <span>Offline replay · No retrieval or model calls</span>
+  <a href="https://github.com/agammann/source-trail/blob/88fbd57ceed26d11491152b4baa32fb22efa0582/evidence/amd/results/live-python-taskgroup.json">View saved run JSON</a>
+</footer>
+<script type="module">
+// Recorded reads and evidence from the linked run. All retained blocks came from read 01.
+const reads = [
+  {"action": "read", "url": "https://docs.python.org/3/library/asyncio-task.html", "title": "Coroutines and tasks — Python 3.15.0 documentation", "blocks": 464, "elapsed_ms": 274, "sha256": "9f6bcb36135228e83a79909f164f5f436b4400941b3cb9a38128861953907309", "truncated": false},
+  {"action": "read", "url": "https://docs.python.org/3/contents.html", "title": "Python Documentation contents — Python 3.15.0 documentation", "blocks": 3858, "elapsed_ms": 340, "sha256": "213be5d97b1066a71cafa213cba351854eff38e8d17c8bb90c74897e7a3e6f61", "truncated": true},
+  {"action": "read", "url": "https://docs.python.org/3/library/asyncio-runner.html", "title": "Runners — Python 3.15.0 documentation", "blocks": 116, "elapsed_ms": 111, "sha256": "7cfa642ff193aefc6d4cccf3f38cce9bb0862f9b575d2288bd354f1b3d1ab004", "truncated": false},
+  {"action": "read", "url": "https://docs.python.org/3/library/asyncio-stream.html", "title": "Streams — Python 3.15.0 documentation", "blocks": 220, "elapsed_ms": 153, "sha256": "c220ff3a7fa520fe5bad6c6cb698c2d918b6a25e3cc7d07f4bc1719cef5f1bbb", "truncated": false},
+  {"action": "read", "url": "https://docs.python.org/3/bugs.html", "title": "Dealing with Bugs — Python 3.15.0 documentation", "blocks": 84, "elapsed_ms": 102, "sha256": "8da018f414213d82b113955b8e4b8f8ed45805082bbd2a820049fa22343f0420", "truncated": false},
+  {"action": "read", "url": "https://docs.python.org/3/improve-page-nojs.html", "title": "Improve a documentation page — Python 3.15.0 documentation", "blocks": 35, "elapsed_ms": 105, "sha256": "8199f2b87f91d4711760c1cf967ea7993c603225f93e62fa681b36409babdf35", "truncated": false}
+]
+const blocks = [
+  ["P1B111", "Creating tasks", "asyncio.TaskGroup.create_task() is a new alternative leveraging structural concurrency; it allows for waiting for a group of related tasks with strong safety guarantees."],
+  ["P1B113", "Creating tasks", "Save a reference to the result of this function, to avoid a task disappearing mid-execution. The event loop only keeps weak references to tasks. A task that isn’t referenced elsewhere may get garbage collected at any time, even before it’s done. For reliable “fire-and-forget” background tasks, gather them in a collection:"],
+  ["P1B114", "Creating tasks", "background_tasks = set() for i in range(10): task = asyncio.create_task(some_coro(param=i)) # Add task to the set. This creates a strong reference. background_tasks.add(task) # To prevent keeping references to finished tasks forever, # make each task remove its own reference from the set after # completion: task.add_done_callback(background_tasks.discard)"],
+  ["P1B115", "Creating tasks", "Note that this approach never awaits the tasks, so if a task fails, its exception is never retrieved and asyncio logs a “Task exception was never retrieved” message when the task is garbage collected. To avoid this, use asyncio.TaskGroup which keeps a strong reference to each task, awaits them and propagates their exceptions:"],
+  ["P1B122", "Task cancellation", "Tasks can easily and safely be cancelled. When a task is cancelled, asyncio.CancelledError will be raised in the task at the next opportunity."],
+  ["P1B126", "Task groups", "Task groups combine a task creation API with a convenient and reliable way to wait for all tasks in the group to finish."],
+  ["P1B136", "Task groups", "cancel() will be called on any tasks in the group that aren’t yet done, as well as the parent (body) of the group. The task group context manager will exit without asyncio.CancelledError being raised."],
+  ["P1B137", "Task groups", "If cancel() is called before entering the task group, the group will be cancelled upon entry. This is useful for patterns where one piece of code passes an unused asyncio.TaskGroup instance to another in order to have the ability to cancel anything run within the group."],
+  ["P1B141", "Task groups", "pass the task group instance to child tasks via create_task(), allowing a child task to conditionally cancel the entire group"],
+  ["P1B142", "Task groups", "pass the task group instance or bound cancel() method to some other task before opening the task group, allowing remote cancellation"],
+  ["P1B145", "Task groups", "async def main(): async with asyncio.TaskGroup() as tg: task1 = tg.create_task(some_coro(...)) task2 = tg.create_task(another_coro(...)) print(f\"Both tasks have completed now: {task1.result()}, {task2.result()}\")"],
+  ["P1B146", "Task groups", "The async with statement will wait for all tasks in the group to finish. While waiting, new tasks may still be added to the group (for example, by passing tg into one of the coroutines and calling tg.create_task() in that coroutine). There is also opportunity to request termination of the entire task group with tg.cancel(), based on some condition. Once the last task has finished and the async with block is exited, no new tasks may be added to the group."],
+  ["P1B147", "Task groups", "The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled. No further tasks can then be added to the group. At this point, if the body of the async with statement is still active (i.e., __aexit__() hasn’t been called yet), the task directly containing the async with statement is also cancelled. The resulting asyncio.CancelledError will interrupt an await, but it will not bubble out of the containing async with statement."],
+  ["P1B148", "Task groups", "Once all tasks have finished, if any tasks have failed with an exception other than asyncio.CancelledError, those exceptions are combined in an ExceptionGroup or BaseExceptionGroup (as appropriate; see their documentation) which is then raised."],
+  ["P1B149", "Task groups", "Two base exceptions are treated specially: If any task fails with KeyboardInterrupt or SystemExit, the task group still cancels the remaining tasks and waits for them, but then the initial KeyboardInterrupt or SystemExit is re-raised instead of ExceptionGroup or BaseExceptionGroup."],
+  ["P1B150", "Task groups", "If the body of the async with statement exits with an exception (so __aexit__() is called with an exception set), this is treated the same as if one of the tasks failed: the remaining tasks are cancelled and then waited for, and non-cancellation exceptions are grouped into an exception group and raised. The exception passed into __aexit__(), unless it is asyncio.CancelledError, is also included in the exception group. The same special case is made for KeyboardInterrupt and SystemExit as in the previous paragraph. There is an additional special case made only for the body of the async with: if it raises GeneratorExit and none of the other tasks raise exceptions that would be reported, then the GeneratorExit is reraised."],
+  ["P1B151", "Task groups", "Task groups are careful not to mix up the internal cancellation used to “wake up” their __aexit__() with cancellation requests for the task in which they are running made by other parties. In particular, when one task group is syntactically nested in another, and both experience an exception in one of their child tasks simultaneously, the inner task group will process its exceptions, and then the outer task group will receive another cancellation and process its own exceptions."],
+  ["P1B160", "Sleeping", "sleep() always suspends the current task, allowing other tasks to run."],
+  ["P1B161", "Sleeping", "Setting the delay to 0 provides an optimized path to allow other tasks to run. This can be used by long-running functions to avoid blocking the event loop for the full duration of the function call."],
+  ["P1B171", "Running tasks concurrently", "If return_exceptions is False (default), the first raised exception is immediately propagated to the task that awaits on gather(). Other awaitables in the aws sequence won’t be cancelled and will continue to run."],
+  ["P1B174", "Running tasks concurrently", "If any Task or Future from the aws sequence is cancelled, it is treated as if it raised CancelledError – the gather() call is not cancelled in this case. This is to prevent the cancellation of one submitted Task/Future to cause other Tasks/Futures to be cancelled."],
+  ["P1B176", "Running tasks concurrently", "A new alternative to create and run tasks concurrently and wait for their completion is asyncio.TaskGroup. TaskGroup provides stronger safety guarantees than gather for scheduling a nesting of subtasks: if a task (or a subtask, a task scheduled by a task) raises an exception, TaskGroup will, while gather will not, cancel the remaining scheduled tasks."],
+  ["P1B285", "Waiting primitives", "ipv4_connect = create_task(open_connection(\"127.0.0.1\", 80)) ipv6_connect = create_task(open_connection(\"::1\", 80)) tasks = [ipv4_connect, ipv6_connect] for next_connect in as_completed(tasks): # next_connect is not one of the original task objects. It must be # awaited to obtain the result value or raise the exception of the # awaitable that finishes next. reader, writer = await next_connect"],
+  ["P1B332", "Task object", "Event loops use cooperative scheduling: an event loop runs one Task at a time. While a Task awaits for the completion of a Future, the event loop runs other Tasks, callbacks, or performs IO operations."]
+]
+const citation = {"url": "https://docs.python.org/3/library/asyncio-task.html", "quote": "The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.", "block_id": "P1B147", "source_version": null}
+const get = id => document.getElementById(id)
+const find = get('find'), slider = get('position')
+let matches, index
+
+// Match demo/app.py's documentation title rule. The saved version fields are null.
+const hint = reads[0].title.match(/(?:^|\s)(\d+\.\d+(?:\.\d+)?)\s+documentation\b/i)
+get('hint').textContent = hint ? 'Title reports ' + hint[1] + ' (unverified)' : 'Unknown version'
+
+reads.forEach((read, i) => {
+  const detail = document.createElement('details')
+  const row = document.createElement('summary')
+  const time = document.createElement('small')
+  time.textContent = read.elapsed_ms + ' ms'
+  row.append('0' + (i+1) + '  ' + read.title.split(' — ')[0], time)
+  const info = document.createElement('p')
+  info.append(read.title, document.createElement('br'))
+  const path = document.createElement('code')
+  path.textContent = read.url
+  info.append(read.action + ' · ' + read.blocks + ' blocks · ' +
+    (read.truncated ? 'Truncated' : 'Complete') + (i ? ' · No saved blocks' : ' · 24 saved blocks'), path)
+  detail.append(row, info)
+  get('log').append(detail)
+})
+
+// Keep the source text intact and treat the search as literal text.
+function highlight(parent, text) {
+  const term = find.value.trim().toLowerCase()
+  let start = 0
+  while (term) {
+    const hit = text.toLowerCase().indexOf(term, start)
+    if (hit < 0) break
+    const span = document.createElement('span')
+    span.className = 'hit'
+    span.textContent = text.slice(hit, hit + term.length)
+    parent.append(text.slice(start, hit), span)
+    start = hit + term.length
+  }
+  parent.append(text.slice(start))
+}
+
+function show(i) {
+  index = i
+  const length = matches.length
+  slider.max = Math.max(1,length)
+  slider.value = i + 1
+  slider.disabled = length < 2
+  get('prev').disabled = i <= 0
+  get('next').disabled = i + 1 >= length
+  get('count').textContent = length ? (i+1) + ' of ' + length : '0 blocks'
+  const passage = get('passage')
+  passage.replaceChildren()
+  get('identity').hidden = !length
+  slider.removeAttribute('aria-valuetext')
+  if (!length) {
+    passage.textContent = 'No saved blocks match. Try “gather” or clear the search.'
+    return
+  }
+  const [id, section, text] = matches[i]
+  get('id').textContent = id
+  get('section').textContent = section
+  slider.setAttribute('aria-valuetext', id + ', ' + (i+1) + ' of ' + length)
+  const quote = citation.quote.trim()
+  const at = id === citation.block_id && quote.length >= 4 ? text.indexOf(quote) : -1
+  get('kind').textContent = at < 0 ? 'Context' : 'Exact quote'
+  if (at < 0) return highlight(passage, text)
+  const mark = document.createElement('mark')
+  highlight(passage, text.slice(0,at))
+  highlight(mark, quote)
+  passage.append(mark)
+  highlight(passage, text.slice(at + quote.length))
+}
+
+function filter() {
+  const term = find.value.trim().toLowerCase()
+  matches = blocks.filter(block => block.some(value => value.toLowerCase().includes(term)))
+  show(term ? 0 : matches.findIndex(([id]) => id === citation.block_id))
+}
+function reset() {
+  find.value = ''
+  filter()
+  document.querySelectorAll('details').forEach(detail => detail.open = false)
+}
+find.oninput = filter
+slider.oninput = () => show(Number(slider.value)-1)
+get('prev').onclick = () => show(index-1)
+get('next').onclick = () => show(index+1)
+get('cite').onclick = () => {
+  find.value = ''
+  filter()
+  get('identity').focus()
+}
+get('reset').onclick = reset
+reset()
+</script>
+</html>
