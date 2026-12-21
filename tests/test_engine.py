@@ -68,6 +68,11 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(marker=marker):
                 self.assertEqual(version_of(page("https://example.com/docs", marker, [])), expected)
 
+    def test_sentence_final_version(self):
+        self.assertTrue(is_version_comparison("Compare v3.1 with v3.2."))
+        self.assertEqual(version_of(page("https://example.com/", "Release 4.0-rc.1.", [])), "4.0-rc.1")
+        self.assertIsNone(version_of(page("https://example.com/v3.2.zip", "", [])))
+
     def test_unmatched_version_prefix_in_page_text_is_bounded(self):
         # A public page may put a long run of whitespace after either prefix.
         # The version matcher must not retry all splits between two whitespace runs.

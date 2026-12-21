@@ -57,8 +57,11 @@ def versions_in(text):
             index += 2
             while index < len(text) and (text[index].isalnum() or text[index] in "_.+-"):
                 index += 1
+        # Accept a sentence-ending period without matching filenames like v3.2.zip.
+        if text[index:index + 1] == "." and (index + 1 == len(text) or text[index + 1].isspace()):
+            index += 1
         if index == len(text) or text[index].isspace() or text[index] in VERSION_BOUNDARY:
-            versions.append(text[start:index].casefold())
+            versions.append(text[start:index].removesuffix(".").casefold())
         # A failed long token can contain many internal "-v" prefixes. None can
         # form a valid version before the same invalid trailing character.
         offset = index

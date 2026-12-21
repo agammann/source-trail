@@ -16,7 +16,7 @@ The first time a task raises an exception other than asyncio.CancelledError, the
 
 The [recorded AMD run](evidence/amd/results/live-python-taskgroup.json) returned “The remaining tasks in the group are cancelled.” The [saved excerpt](sourcetrail/static/sample.json) keeps that wording alongside a summary of the [Python documentation](https://docs.python.org/3/library/asyncio-task.html). You can read both here without a login, Python, Streamlit or a model.
 
-Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** [submitted it to the AMD AI League under Ammann Labs](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge/ammann-labs/source-trail).
+Source Trail is a local web evidence reader. It answers a question from retrieved pages and shows the supporting quotes, source versions, and navigation path. **agammann** submitted it to the AMD AI League under **Ammann Labs**. See the [submission receipt](evidence/lablab-submission.json).
 
 ## Try it yourself
 
@@ -31,9 +31,9 @@ The project explores a specific question: can a retrieval workflow handle stale 
 
 ## Challenge status
 
-Checked on **October 13, 2026**: the organizer lists Match 4, *Intelligent Web Information Retrieval*, as live for October 13–27. Its public description calls for an agent that navigates websites and retrieves specific information from a natural-language request. The Match 4 detail link still opens the overview, and the visible starter kit is labeled Match 3. The organizer's infrastructure PDF supplies common container rules, but its task interface describes OCR rather than Match 4. See the [contract review](docs/official-match4-status.md) and [official challenge page](https://lablab.ai/ai-hackathons/amd-lablab-ai-academy-challenge). Match 4's request/output interface and evaluator remain unavailable.
+On **October 13, 2026**, the organizer listed Match 4, *Intelligent Web Information Retrieval*, for October 13–27. Its description called for an agent that navigates websites and retrieves specific information from a natural-language request. The [contract review](docs/official-match4-status.md) found a Match 3 starter kit and an OCR interface in the infrastructure guide. The Match 4 evaluator and its input and output formats were unavailable at the time.
 
-The LabLab project entry was successfully submitted under **Ammann Labs**. Its public page displays October 14, 2026; the [submission receipt](evidence/lablab-submission.json) records verification at 2026-10-14 04:45:39 UTC and the local date of October 13. This published entry precedes the detailed Match 4 brief and does not establish an official evaluator score or runtime compatibility. A specific development run on an AMD Instinct MI300X through the general notebook tutorial service is verified. The default connector uses local Ollama; an operator-selected local vLLM connector supports the tested AMD runtime.
+LabLab displayed October 14, 2026 on the project page. The submission receipt records verification at 04:45:39 UTC on October 14, still October 13 locally. This published entry precedes the detailed Match 4 brief and does not establish an official evaluator score or runtime compatibility. A specific development run on an AMD Instinct MI300X through the general notebook tutorial service is verified. The default connector uses local Ollama; an operator-selected local vLLM connector supports the tested AMD runtime.
 
 The submitted source snapshot is `babe608e31d5f672baf27550487102ba6a06f550`; AMD model validation used `7e406424b14ce49a77352111c51f5ae7980df4f0`. The existing source ZIP, evidence ZIP, manifest and wheel remain frozen at that submitted snapshot. These later receipt and documentation updates do not change those downloads.
 
