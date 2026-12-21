@@ -2,7 +2,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from sourcetrail.engine import is_version_comparison, query, same_version, select_evidence, validate_answer, version_of
+from sourcetrail.engine import is_version_comparison, query, same_version, select_evidence, validate_answer, version_of, versions_in
 from sourcetrail.model import ModelError
 from sourcetrail.web import Page, WebReadError
 
@@ -72,6 +72,24 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(is_version_comparison("Compare v3.1 with v3.2."))
         self.assertEqual(version_of(page("https://example.com/", "Release 4.0-rc.1.", [])), "4.0-rc.1")
         self.assertIsNone(version_of(page("https://example.com/v3.2.zip", "", [])))
+
+    def test_current_page_version_after_historical_reference(self):
+        text = "This page replaces v2. Current version 3 settings follow."
+        doc = page("https://example.com/docs", "Settings", [text])
+        self.assertEqual(version_of(doc), "3")
+        self.assertEqual(versions_in(text), ["2", "3"])
+        self.assertEqual(select_evidence([doc], "Settings", "2"), [])
+
+    def test_historical_reference_is_not_a_page_label(self):
+        for text in ("This page replaces v2.", "Previous version: v2.", "Upgrading from release 2, see notes."):
+            with self.subTest(text=text):
+                self.assertIsNone(version_of(page("https://example.com/docs", "", [text])))
+
+    def test_current_label_and_source_precedence(self):
+        blocks = ["See v2, too.", "CURRENT release: v3.1."]
+        self.assertEqual(version_of(page("https://example.com/docs", "", blocks)), "3.1")
+        self.assertEqual(version_of(page("https://example.com/docs", "Release 4.", blocks)), "4")
+        self.assertEqual(version_of(page("https://example.com/v5/", "Release 4.", blocks)), "5")
 
     def test_unmatched_version_prefix_in_page_text_is_bounded(self):
         # A public page may put a long run of whitespace after either prefix.

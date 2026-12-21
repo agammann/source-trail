@@ -13,6 +13,10 @@ STOP = set("a an and are as at be by did do does for from how in is it of on or 
 VERSION_PREFIX = re.compile(r"\b(?:version|release)|(?:^|[/\s_-])v", re.I)
 VERSION_SUFFIX_LETTER = re.compile(r"[a-z]", re.I)
 VERSION_BOUNDARY = "/,:;!?()[]"
+VERSION_CONTEXT = re.compile(
+    r"\b(current|replaces?|replaced|supersedes?|previous|old|older|prior|from)\b"
+    r"(?:\s+(?:version|release)\b)?(?:\s*:)?\s*\Z", re.I
+)
 
 
 def tokens(text):
@@ -20,7 +24,10 @@ def tokens(text):
 
 
 def versions_in(text):
-    versions = []
+    return [version for _, _, version in _version_markers(text)]
+
+
+def _version_markers(text):
     offset = 0
     while match := VERSION_PREFIX.search(text, offset):
         index = match.end()
@@ -61,19 +68,30 @@ def versions_in(text):
         if text[index:index + 1] == "." and (index + 1 == len(text) or text[index + 1].isspace()):
             index += 1
         if index == len(text) or text[index].isspace() or text[index] in VERSION_BOUNDARY:
-            versions.append(text[start:index].removesuffix(".").casefold())
+            prefix = match.end() - 1 if short_prefix else match.start()
+            yield prefix, index, text[start:index].removesuffix(".").casefold()
         # A failed long token can contain many internal "-v" prefixes. None can
         # form a valid version before the same invalid trailing character.
         offset = index
-    return versions
 
 
 def version_of(page):
-    candidates = [urlsplit(page.url).path, page.title, " ".join(page.blocks[:3])]
-    for candidate in candidates:
-        markers = versions_in(candidate)
-        if markers:
-            return markers[0]
+    path_versions = versions_in(urlsplit(page.url).path)
+    if path_versions:
+        return path_versions[0]
+    for text in (page.title, " ".join(page.blocks[:3])):
+        fallback = None
+        previous_end = 0
+        for start, end, version in _version_markers(text):
+            # Search only the gap before this marker to avoid rescanning long pages.
+            context = VERSION_CONTEXT.search(text, previous_end, start)
+            previous_end = end
+            if context and context[1].casefold() == "current":
+                return version
+            if not context and fallback is None:
+                fallback = version
+        if fallback is not None:
+            return fallback
     return None
 
 
