@@ -88,9 +88,12 @@ footer {border-top:1px solid var(--line); padding:18px 0 30px; flex-wrap:wrap}
 </header>
 <main>
   <section class="intro">
-    <div class="label">Saved answer · AMD run</div>
-    <h1>What happens to other tasks when one task in a TaskGroup fails?</h1>
+    <div class="label" id="answer-kind">Saved answer · AMD run</div>
+    <label for="question">Explore questions from the retained source</label>
+    <select id="question"><option value="0">TaskGroup failure</option><option value="1">Waiting for the task group</option><option value="2">Concurrent tasks with gather</option></select>
+    <h1 id="question-text">What happens to other tasks when one task in a TaskGroup fails?</h1>
     <p id="answer">The remaining tasks in the group are cancelled.</p>
+    <p id="qualification">Qualification: A child task’s asyncio.CancelledError alone does not trigger this rule.</p>
     <button id="cite">Show citation · P1B147</button>
   </section>
   <section class="reader" aria-label="Saved evidence">
@@ -161,7 +164,13 @@ const blocks = [
   ["P1B285", "Waiting primitives", "ipv4_connect = create_task(open_connection(\"127.0.0.1\", 80)) ipv6_connect = create_task(open_connection(\"::1\", 80)) tasks = [ipv4_connect, ipv6_connect] for next_connect in as_completed(tasks): # next_connect is not one of the original task objects. It must be # awaited to obtain the result value or raise the exception of the # awaitable that finishes next. reader, writer = await next_connect"],
   ["P1B332", "Task object", "Event loops use cooperative scheduling: an event loop runs one Task at a time. While a Task awaits for the completion of a Future, the event loop runs other Tasks, callbacks, or performs IO operations."]
 ]
-const citation = {"url": "https://docs.python.org/3/library/asyncio-task.html", "quote": "The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.", "block_id": "P1B147", "source_version": null}
+const recordedCitation = {"url": "https://docs.python.org/3/library/asyncio-task.html", "quote": "The first time any of the tasks belonging to the group fails with an exception other than asyncio.CancelledError, the remaining tasks in the group are cancelled.", "block_id": "P1B147", "source_version": null}
+const examples = [
+  { question: 'What happens to other tasks when one task in a TaskGroup fails?', answer: 'The remaining tasks in the group are cancelled.', qualification: 'Qualification: A child task’s asyncio.CancelledError alone does not trigger this rule.', citation: recordedCitation },
+  { question: 'When does the TaskGroup context manager finish waiting?', answer: 'After all tasks in the group have finished.', qualification: 'This walkthrough answer is based on the retained source, not a saved model response.', citation: {block_id: 'P1B146', quote: 'The async with statement will wait for all tasks in the group to finish.'} },
+  { question: 'Does gather cancel other awaitables when the first exception is raised?', answer: 'No, with return_exceptions=False the exception propagates and other awaitables continue.', qualification: 'This walkthrough answer is based on the retained source, not a saved model response.', citation: {block_id: 'P1B171', quote: 'Other awaitables in the aws sequence won’t be cancelled and will continue to run.'} }
+]
+let citation = recordedCitation
 const get = id => document.getElementById(id)
 const find = get('find'), slider = get('position')
 let matches, index
@@ -239,9 +248,22 @@ function filter() {
   matches = blocks.filter(block => block.some(value => value.toLowerCase().includes(term)))
   show(term ? 0 : matches.findIndex(([id]) => id === citation.block_id))
 }
-function reset() {
+function selectQuestion() {
+  const selected = get('question').selectedIndex
+  const example = examples[selected]
+  citation = example.citation
+  get('answer-kind').textContent = selected === 0 ? 'Saved answer · AMD run' : 'Guided question · Retained evidence'
+  get('question-text').textContent = example.question
+  get('answer').textContent = example.answer
+  get('qualification').textContent = example.qualification
+  get('cite').textContent = 'Show citation · ' + citation.block_id
   find.value = ''
   filter()
+}
+get('question').onchange = selectQuestion
+function reset() {
+  get('question').selectedIndex = 0
+  selectQuestion()
   document.querySelectorAll('details').forEach(detail => detail.open = false)
 }
 find.oninput = filter
