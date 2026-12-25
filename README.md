@@ -2,7 +2,7 @@
 
 **[Explore the saved source trail](https://project-demos.alx21.chatgpt.site/source-trail/)** · [Demo source](https://github.com/agammann/source-trail/blob/main/docs/try-it.html)
 
-Explore the recorded answer without a model or sign-in.
+Explore the interactive offline replay: one saved model answer and two guided questions based on retained evidence. Navigation and citation filtering work without live retrieval, model calls or sign-in.
 
 ## Saved answer
 

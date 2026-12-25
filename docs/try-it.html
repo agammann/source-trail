@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Source Trail · Saved TaskGroup answer</title>
+<title>Source Trail · Interactive evidence replay</title>
 <style>
 * {box-sizing:border-box}
 :root {--ink:#172831; --muted:#50636b; --line:#d1dedc; --teal:#006b60; --paper:#f4f7f5}
@@ -26,6 +26,7 @@ section {min-width:0}
 .label,code,small,footer {font-size:14px}
 .label {color:var(--teal); font-weight:bold; letter-spacing:.1em; text-transform:uppercase}
 small,footer,.note {color:var(--muted)}
+#replay-context {margin:12px 0 16px; color:var(--muted)}
 h1 {font-size:clamp(32px,3vw,43px); letter-spacing:-.035em; line-height:1.1; margin:14px 0 20px}
 #answer {font:22px/1.4 Georgia,serif; margin-bottom:16px}
 #cite {background:var(--teal); color:white; border:none}
@@ -89,8 +90,9 @@ footer {border-top:1px solid var(--line); padding:18px 0 30px; flex-wrap:wrap}
 <main>
   <section class="intro">
     <div class="label" id="answer-kind">Saved answer · AMD run</div>
+    <p id="replay-context"><strong>Interactive replay.</strong> Explore one saved model answer and two guided questions based on retained evidence. Selecting a question or searching a citation changes this view only. No live retrieval or model responses.</p>
     <label for="question">Explore questions from the retained source</label>
-    <select id="question"><option value="0">TaskGroup failure</option><option value="1">Waiting for the task group</option><option value="2">Concurrent tasks with gather</option></select>
+    <select id="question" aria-describedby="replay-context"><option value="0">TaskGroup failure</option><option value="1">Waiting for the task group</option><option value="2">Concurrent tasks with gather</option></select>
     <h1 id="question-text">What happens to other tasks when one task in a TaskGroup fails?</h1>
     <p id="answer">The remaining tasks in the group are cancelled.</p>
     <p id="qualification">Qualification: A child task’s asyncio.CancelledError alone does not trigger this rule.</p>
@@ -125,7 +127,7 @@ footer {border-top:1px solid var(--line); padding:18px 0 30px; flex-wrap:wrap}
   </section>
 </main>
 <footer>
-  <span>Offline replay · No retrieval or model calls</span>
+  <span>Interactive offline replay · No live retrieval or model calls</span>
   <a href="https://github.com/agammann/source-trail/blob/88fbd57ceed26d11491152b4baa32fb22efa0582/evidence/amd/results/live-python-taskgroup.json">View saved run JSON</a>
 </footer>
 <script type="module">
